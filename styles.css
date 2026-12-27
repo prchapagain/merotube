@@ -467,44 +467,43 @@ button, input, textarea {
     background-color: var(--accent);
 }
 
-/* Persistent watermark inside Video.js (stays visible in fullscreen) */
+/* Persistent TV-style side logo watermark (stays visible in fullscreen) */
 .player-watermark {
     position: absolute;
-    top: 16px;
-    right: 18px;
+    bottom: 52px;
+    right: 20px;
     z-index: 10;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(9, 11, 18, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    gap: 6px;
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.92rem;
     font-weight: 800;
-    letter-spacing: -0.01em;
-    color: rgba(255, 255, 255, 0.85);
-    opacity: 0.72;
+    letter-spacing: -0.02em;
+    opacity: 0.8;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.78));
     pointer-events: none;
     user-select: none;
+    transition: bottom 0.25s ease;
+}
+
+.video-js.vjs-user-inactive.vjs-playing .player-watermark {
+    bottom: 18px;
 }
 
 .player-watermark .wm-dot {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
     background: var(--gradient);
     display: grid;
     place-items: center;
-    font-size: 0.52rem;
+    font-size: 0.62rem;
     color: #fff;
 }
 
 .player-watermark .wm-mero {
-    color: #fff;
+    color: #ffffff;
 }
 
 .player-watermark .wm-tube {
@@ -512,11 +511,21 @@ button, input, textarea {
 }
 
 .video-js.vjs-fullscreen .player-watermark {
-    top: 22px;
-    right: 26px;
-    font-size: 0.92rem;
-    padding: 6px 12px;
-    opacity: 0.65;
+    bottom: 62px;
+    right: 28px;
+    font-size: 1.15rem;
+    opacity: 0.8;
+}
+
+.video-js.vjs-fullscreen.vjs-user-inactive.vjs-playing .player-watermark {
+    bottom: 24px;
+}
+
+.video-js.vjs-fullscreen .player-watermark .wm-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.76rem;
 }
 
 .player-error {
