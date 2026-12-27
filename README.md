@@ -1,65 +1,44 @@
-# MeroTV
+# MeroTube
 
-MeroTV is a simple web-based video player include nepali TV, hindi channel and movies channelthat allows users to switch between different channels. The video player uses Video.js along with HLS (HTTP Live Streaming) support. Users can click on a channel from the list to start streaming the selected channel.
+A modern, lightweight, **100% client-side** HTML5 streaming player for **Nepali & Hindi live TV channels**, **Nepali movies**, **web series**, and **custom M3U / HLS / YouTube playlists** — hosted completely free on GitHub Pages.
 
 ## Features
 
-- Video.js player with HLS support
-- Channel list with logos
-- Autoplay video when the page loads
-- Highlight currently playing channel
+- **Modern Dark & Light UI** — Responsive OTT-style layout with Devanagari font support (`Noto Sans Devanagari`)
+- **Video.js 8 Player** — Supports HLS (`.m3u8`), MP4, and YouTube embeds
+- **Fullscreen `MeroTube` Watermark** — Stays visible in normal, theater, and native fullscreen modes
+- **Up Next Rail & Theater Mode** — Quick-switch channels side-by-side or expand to theater view
+- **Global Live Search** — Search across all categories simultaneously, including Romanized keywords for Nepali movies (press `/` to focus)
+- **Favorites & Recently Watched** — Automatically saved locally in your browser (`localStorage`)
+- **Custom Streams & M3U Importer** — Play any `.m3u8`, `.mp4`, or YouTube URL, import `.m3u`/`.m3u8` files, or load public Nepal/India IPTV lists in one click
+- **Smart Error & Logo Fallbacks** — Graceful retry UI for offline/mixed-content streams and initials badges when external logos fail to load
+- **Keyboard Shortcuts** — `/` (Search), `Esc` (Close modal/player), `←` / `→` (Previous/Next channel)
+- **Desktop C++ Player (`desktop-cpp/`)** — Native `C++20 + Qt6 + libmpv` desktop app with zero browser CORS/HTTPS limits and persistent fullscreen watermark
+- **PWA-ready Manifest** — Includes `icon/site.webmanifest` and app icons
 
-## Technologies Used
+## Tech Stack
 
-- HTML5
-- CSS3
-- JavaScript
-- Video.js
-- videojs-contrib-hls
+- HTML5, CSS3, Vanilla JavaScript (zero build step, zero server cost)
+- [Video.js 8](https://videojs.com/) + `videojs-youtube`
+- Font Awesome 6 & Google Fonts (`Plus Jakarta Sans`, `Noto Sans Devanagari`)
 
 ## Getting Started
 
-### Prerequisites
+```bash
+git clone https://github.com/prchapagain/merotube.git
+cd merotube
+```
 
-To run this project, you need a web browser that supports HTML5 and JavaScript.
+Open `index.html` in your browser or serve it locally with any static server (e.g. `python3 -m http.server 8080`).
 
-### Installation
+## Adding Channels
 
-1. Clone the repository to your local machine:
+You can either:
+1. Click **Add Stream** directly in the app to save a single URL or import an `.m3u`/`.m3u8` playlist (stored locally in your browser).
+2. Edit the `DEFAULT_CATALOG` array in `js/script.js` to add permanent built-in channels, movies, or series.
 
-    ```bash
-    git clone https://github.com/prchapagain/merotv.git
-    ```
+> **Note:** On HTTPS sites (such as GitHub Pages), modern browsers block insecure `http://` live streams due to mixed-content rules. Prefer `https://` streams when adding new channels.
 
-2. Navigate to the project directory:
+## Author
 
-    ```bash
-    cd merotv
-    ```
-
-3. Open the `index.html` file in your web browser.
-
-## Usage
-
-1. Open `index.html` in your web browser.
-2. The video player will automatically start playing the default channel.
-3. Click on any channel in the list to change the stream.
-4. The currently playing channel will be highlighted, and its logo will appear.
-
-## Customization
-
-### Adding New Channels
-
-To add new channels to the list:
-
-1. Open the `index.html` file.
-2. Locate the `<ul class="channel-list" id="channel-list">` section.
-3. Add a new `<li>` element with the `data-src` attribute set to the URL of the new channel's HLS stream. Include an `<img>` tag for the channel's logo.
-
-Example:
-
-```html
-<li data-src="https://example.com/new_channel.m3u8">
-    <img src="https://example.com/new_channel_logo.png" alt="New Channel">
-    New Channel
-</li>
+Made with ♥ by **PR Chapagain** · [prchapagain.com.np](https://prchapagain.com.np)

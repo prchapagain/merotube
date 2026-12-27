@@ -1,0 +1,35 @@
+name: Build MeroTube Desktop (C++)
+
+on:
+  push:
+    paths:
+      - 'desktop-cpp/**'
+      - '.github/workflows/build-desktop.yml'
+  pull_request:
+    paths:
+      - 'desktop-cpp/**'
+      - '.github/workflows/build-desktop.yml'
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt6 and libmpv dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config qt6-base-dev libmpv-dev
+
+      - name: Configure
+        run: cmake -S desktop-cpp -B desktop-cpp/build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build desktop-cpp/build -j$(nproc)
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: merotube-desktop-linux
+          path: desktop-cpp/build/merotube-desktop

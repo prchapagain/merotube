@@ -1,87 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Merotube</title>
-<link rel="icon" href="icon/favicon.ico" type="image/x-icon">
-<link rel="icon" href="icon/favicon-32x32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icon/apple-touch-icon.png" sizes="180x180">
-<link rel="icon" href="icon/favicon-16x16.png" sizes="16x16" type="image/png">
-<link rel="icon" href="icon/favicon-48x48.png" sizes="48x48" type="image/png">
-<link href="https://vjs.zencdn.net/7.14.3/video-js.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeroTube — Nepali Live TV, Movies &amp; IPTV Player</title>
+    <meta name="description" content="Watch Nepali &amp; Hindi live TV channels, Nepali movies, web series, and play custom M3U/HLS/YouTube streams right in your browser.">
+    <meta name="theme-color" content="#0b0d14">
+
+    <link rel="icon" href="icon/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="icon/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="icon/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="icon/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="icon/site.webmanifest">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://vjs.zencdn.net/7.14.3/video.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/videojs-youtube@2.6.1/dist/Youtube.min.js"></script>
+
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/videojs-youtube@3.0.1/dist/Youtube.min.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
-   <div id="fullscreen-logo" class="fullscreen-logo">
-        <img src="https://res.cloudinary.com/dk8kcwpov/image/upload/v1720256085/Untitled_design_3_lprsug.png" alt="Logo" class="logo-image">
-        <h1 class="header-title"><span class="mero">Whatch YOUR</span> <span class="tube">FEV.</span></h1>       
-    </div>
+    <!-- Top Navigation -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="#top" class="brand" id="brand-home" aria-label="MeroTube Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <i class="fa-solid fa-play"></i>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-mero">Mero</span><span class="brand-tube">Tube</span>
+                </span>
+            </a>
 
-    <header class="header">
-        <div class="header-logo">
-            <img src="https://res.cloudinary.com/dk8kcwpov/image/upload/v1720256085/Untitled_design_3_lprsug.png" alt="MERO TUBE">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search channels, movies, series... (/)"
+                    autocomplete="off"
+                    aria-label="Search channels, movies, and series"
+                >
+                <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="topbar-actions">
+                <button type="button" class="icon-btn" id="open-custom-modal" title="Add custom stream or M3U playlist">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="btn-label">Add Stream</span>
+                </button>
+                <button type="button" class="icon-btn icon-only" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark or light theme">
+                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                </button>
+            </div>
         </div>
-        <h1 class="header-title"><span class="mero">Whatch YOUR</span> <span class="tube">FEV.</span></h1>
     </header>
 
-    <div class="side-text" id="side-text">Notification Message</div>
+    <main class="container" id="top">
+        <!-- Player Stage -->
+        <section class="player-section" id="player-section" hidden aria-label="Video player">
+            <div class="player-layout" id="player-layout">
+                <div class="player-main">
+                    <div class="player-frame" id="player-frame">
+                        <video
+                            id="video-player"
+                            class="video-js vjs-big-play-centered vjs-theme-merotube"
+                            controls
+                            playsinline
+                            preload="auto"
+                        ></video>
+                        <div class="player-error" id="player-error" hidden>
+                            <i class="fa-solid fa-satellite-dish"></i>
+                            <h3 id="player-error-title">Stream unavailable right now</h3>
+                            <p id="player-error-desc">This live stream may be offline, geo-blocked, or blocked by your browser's mixed-content (HTTP/HTTPS) policy.</p>
+                            <div class="player-error-actions">
+                                <button type="button" class="btn-primary" id="retry-stream-btn">
+                                    <i class="fa-solid fa-rotate-right"></i> Retry
+                                </button>
+                                <button type="button" class="btn-ghost" id="error-next-btn">
+                                    Next Channel <i class="fa-solid fa-forward-step"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
-    <div class="button-container">
-        <button id="nepali-channels-btn">Nepali Channels</button>
-        <button id="hindi-channels-btn">Hindi Channels</button>
-        <button id="movies-btn">Movies</button>
-        <button id="series-btn">Series</button>
+                    <div class="now-playing-bar">
+                        <div class="now-playing-info">
+                            <div class="now-playing-meta">
+                                <span class="badge badge-live" id="now-badge">LIVE</span>
+                                <span class="now-category" id="now-category">Nepali TV</span>
+                            </div>
+                            <h1 class="now-title" id="now-title">Select a channel</h1>
+                        </div>
+
+                        <div class="now-playing-actions">
+                            <button type="button" class="icon-btn icon-only" id="prev-btn" title="Previous (Left Arrow)" aria-label="Previous channel">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button type="button" class="icon-btn icon-only" id="next-btn" title="Next (Right Arrow)" aria-label="Next channel">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                            <button type="button" class="icon-btn icon-only" id="fav-current-btn" title="Add to favorites" aria-label="Toggle favorite">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <button type="button" class="icon-btn icon-only" id="theater-btn" title="Theater mode" aria-label="Toggle theater mode">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+                            <button type="button" class="icon-btn icon-only" id="copy-link-btn" title="Copy stream URL" aria-label="Copy stream URL">
+                                <i class="fa-solid fa-link"></i>
+                            </button>
+                            <button type="button" class="icon-btn" id="close-player-btn" aria-label="Close player">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span class="btn-label">Browse</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Up Next / Quick Switch Rail -->
+                <aside class="up-next" aria-label="Up next">
+                    <div class="up-next-header">
+                        <h2 id="up-next-title">Up Next</h2>
+                        <span class="up-next-count" id="up-next-count">0</span>
+                    </div>
+                    <div class="up-next-list" id="up-next-list"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Hero / Intro Banner (hidden when player open) -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <p class="hero-eyebrow"><span class="pulse-dot"></span> Watch Your Favorite</p>
+                <h1 class="hero-title">Nepali TV, Movies &amp; IPTV — <span class="gradient-text">all in one player.</span></h1>
+                <p class="hero-subtitle">Fast, lightweight HTML5 streaming with HLS &amp; YouTube support, favorites, recent history, and custom M3U playlists saved locally in your browser.</p>
+                <div class="hero-cta">
+                    <button type="button" class="btn-primary" id="quick-play-btn">
+                        <i class="fa-solid fa-play"></i> Start Watching
+                    </button>
+                    <button type="button" class="btn-ghost" id="hero-custom-btn">
+                        <i class="fa-solid fa-file-import"></i> Import M3U
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Tabs -->
+        <nav class="category-bar" aria-label="Categories">
+            <div class="category-pills" id="category-pills">
+                <button type="button" class="pill active" data-category="all">
+                    <i class="fa-solid fa-border-all"></i> All <span class="pill-count" data-count="all">0</span>
+                </button>
+                <button type="button" class="pill" data-category="nepali">
+                    <i class="fa-solid fa-tower-broadcast"></i> Nepali TV <span class="pill-count" data-count="nepali">0</span>
+                </button>
+                <button type="button" class="pill" data-category="hindi">
+                    <i class="fa-solid fa-tv"></i> Hindi &amp; Global <span class="pill-count" data-count="hindi">0</span>
+                </button>
+                <button type="button" class="pill" data-category="movies">
+                    <i class="fa-solid fa-film"></i> Movies <span class="pill-count" data-count="movies">0</span>
+                </button>
+                <button type="button" class="pill" data-category="series">
+                    <i class="fa-solid fa-clapperboard"></i> Series <span class="pill-count" data-count="series">0</span>
+                </button>
+                <button type="button" class="pill" data-category="favorites">
+                    <i class="fa-solid fa-heart"></i> Favorites <span class="pill-count" data-count="favorites">0</span>
+                </button>
+                <button type="button" class="pill" data-category="custom" id="custom-pill" hidden>
+                    <i class="fa-solid fa-list-ul"></i> My Streams <span class="pill-count" data-count="custom">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Recently Watched -->
+        <section class="recent-section" id="recent-section" hidden>
+            <div class="section-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Recently Watched</h2>
+                <button type="button" class="text-btn" id="clear-recent-btn">Clear</button>
+            </div>
+            <div class="recent-strip" id="recent-strip"></div>
+        </section>
+
+        <!-- Results Grid -->
+        <section class="catalog-section" aria-label="Channel and video catalog">
+            <div class="section-header">
+                <h2 id="catalog-heading">All Channels &amp; Videos</h2>
+                <span class="result-meta" id="result-meta"></span>
+            </div>
+
+            <div class="media-grid" id="media-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+                <i class="fa-regular fa-face-meh"></i>
+                <h3 id="empty-title">Nothing found</h3>
+                <p id="empty-desc">Try a different search keyword or add your own custom stream URL.</p>
+                <button type="button" class="btn-ghost" id="empty-reset-btn">Show all items</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Stream / M3U Modal -->
+    <div class="modal-backdrop" id="custom-modal" hidden role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="custom-modal-title">Add Custom Stream or M3U</h2>
+                <button type="button" class="icon-btn icon-only" id="close-custom-modal" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab active" data-tab="single">Single URL</button>
+                <button type="button" class="modal-tab" data-tab="m3u">Import M3U</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Single URL Tab -->
+                <form id="single-stream-form" class="tab-panel active">
+                    <label class="field">
+                        <span>Title</span>
+                        <input type="text" id="custom-title" placeholder="e.g. Nepal TV HD" required>
+                    </label>
+                    <label class="field">
+                        <span>Stream URL (.m3u8, .mp4, or YouTube)</span>
+                        <input type="url" id="custom-url" placeholder="https://example.com/live/playlist.m3u8" required>
+                    </label>
+                    <label class="field">
+                        <span>Logo URL (optional)</span>
+                        <input type="url" id="custom-logo" placeholder="https://example.com/logo.png">
+                    </label>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-ghost" id="play-now-custom-btn">Play Only</button>
+                        <button type="submit" class="btn-primary">Save &amp; Play</button>
+                    </div>
+                </form>
+
+                <!-- M3U Tab -->
+                <div id="m3u-panel" class="tab-panel">
+                    <p class="modal-hint">Import an <code>.m3u</code> or <code>.m3u8</code> playlist file, paste M3U text, or load a free public playlist. Everything stays locally in your browser.</p>
+                    <div class="quick-playlists">
+                        <button type="button" class="pill" data-public-m3u="https://iptv-org.github.io/iptv/countries/np.m3u" data-public-label="Nepal Public IPTV">
+                            <i class="fa-solid fa-earth-asia"></i> Load Nepal IPTV
+                        </button>
+                        <button type="button" class="pill" data-public-m3u="https://iptv-org.github.io/iptv/countries/in.m3u" data-public-label="India Public IPTV">
+                            <i class="fa-solid fa-tv"></i> Load India IPTV
+                        </button>
+                    </div>
+                    <label class="file-drop" for="m3u-file-input">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Choose .m3u / .m3u8 file</span>
+                        <input type="file" id="m3u-file-input" accept=".m3u,.m3u8,.txt">
+                    </label>
+                    <label class="field">
+                        <span>Or paste M3U playlist content</span>
+                        <textarea id="m3u-textarea" rows="5" placeholder="#EXTM3U&#10;#EXTINF:-1 tvg-logo=&quot;https://...&quot;,My Channel&#10;https://example.com/stream.m3u8"></textarea>
+                    </label>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-danger-ghost" id="clear-custom-btn">Clear My Streams</button>
+                        <button type="button" class="btn-primary" id="import-m3u-btn">Import Playlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    
-    <div class="search-container">
-        <input type="text" id="search-input" placeholder="Search for movies or channels...">
-    </div>
 
-    <div class="content">
-        <ul class="channel-list" id="nepali-channel-list"></ul>
-        <ul class="channel-list" id="hindi-channel-list"></ul>
-        <ul class="channel-list" id="movies-list"></ul>
-        <ul class="channel-list" id="series-list"></ul>
-    </div>
+    <!-- Toast notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <div class="player-wrapper" id="player-wrapper" style="display:none;">
-        <video id="video-player" class="video-js vjs-default-skin" controls preload="auto" width="640" height="360" autoplay>
-            <!-- Video source will be dynamically added -->
-        </video>
-        <img id="logo-overlay" src="https://res.cloudinary.com/dk8kcwpov/image/upload/v1720256085/Untitled_design_3_lprsug.png" alt="Logo" class="logo-overlay">
-        <button class="back-button" id="back-button">Back to Channel List</button>
-    </div>
-
-    <div class="footer">
-        Made with ♥ by PR chapagain <a class="button" href="https://github.com/prchapagain/merotv"><img src="https://res.cloudinary.com/djcw5veb6/image/upload/v1719727590/about-xxl_ybbg2a.png" alt="footer img"></a>
-    </div>
-
-    <script>
-        // Initialize the Video.js player
-        var player = videojs('my-video');
-    </script>
-    <script src="js/script.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var sideText = document.getElementById('side-text');
-            sideText.innerHTML = "Welcome to MeroTUBE! Please pick your favorite channel and enjoy.";
-            sideText.style.display = 'block'; // Ensure the notification is visible initially
-
-            var fullscreenLogo = document.getElementById('fullscreen-logo');
-            // Hide logo after 3 seconds
-            setTimeout(function() {
-                fullscreenLogo.style.display = 'none';
-            }, 3000);
-
-            // Or hide on click
-            fullscreenLogo.addEventListener('click', function() {
-                fullscreenLogo.style.display = 'none';
-            });
-        });
-    </script>
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>Made with <span class="heart" aria-hidden="true">&hearts;</span> by <strong>PR Chapagain</strong></p>
+            <div class="footer-links">
+                <a href="https://prchapagain.com.np" target="_blank" rel="noopener">Website</a>
+                <a href="https://github.com/prchapagain/merotube" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
