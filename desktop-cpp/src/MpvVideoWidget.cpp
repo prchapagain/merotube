@@ -19,18 +19,19 @@ MpvVideoWidget::MpvVideoWidget(QWidget* parent)
     m_surface->setStyleSheet("background-color: #000000;");
     layout->addWidget(m_surface);
 
-    // Persistent MeroTube side logo watermark at 80% opacity (visible in fullscreen)
+    // Persistent MeroTube logo watermark — bottom-left, 80% opacity (visible in fullscreen)
     m_watermark = new QLabel(this);
     m_watermark->setText(
-        R"(<span style="color:rgba(255,255,255,0.80);">Mero</span><span style="color:rgba(255,77,109,0.80);">Tube</span>)"
+        R"(<span style="color:rgba(255,255,255,0.85);">▶ </span><span style="color:rgba(255,255,255,0.92);">Mero</span><span style="color:rgba(255,77,109,0.95);">Tube</span>)"
     );
     m_watermark->setAttribute(Qt::WA_TransparentForMouseEvents);
     m_watermark->setStyleSheet(
         "QLabel {"
-        "  background: transparent;"
-        "  border: none;"
-        "  padding: 2px 4px;"
-        "  font-size: 16px;"
+        "  background: rgba(9, 11, 18, 165);"
+        "  border: 1px solid rgba(255, 255, 255, 50);"
+        "  border-radius: 14px;"
+        "  padding: 5px 12px;"
+        "  font-size: 13px;"
         "  font-weight: 800;"
         "}"
     );
@@ -128,9 +129,8 @@ void MpvVideoWidget::positionWatermark() {
         return;
     }
     const int margin = 22;
-    const int x = qMax(margin, width() - m_watermark->width() - margin);
     const int y = qMax(margin, height() - m_watermark->height() - margin);
-    m_watermark->move(x, y);
+    m_watermark->move(margin, y);
     m_watermark->raise();
 }
 
